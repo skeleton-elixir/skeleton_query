@@ -1,20 +1,22 @@
+[English](README.md) | [Português (Brasil)](README.pt-BR.md)
+
 # Skeleton Query
 
-O Skeleton Query ajuda a criar composes para queries feitas com o `Ecto.Repo`: você descreve o que cada parâmetro faz e a biblioteca monta e executa a query.
+Skeleton Query helps you build composable queries with `Ecto.Repo`: you describe what each parameter does and the library builds and runs the query.
 
-## Qual versão usar
+## Which version to use
 
-Este README descreve o código do branch `master`. A versão **1.5.0 publicada no Hex tem uma API diferente**, apesar do mesmo número:
+This README describes the code on the `master` branch. Version **1.5.0 published on Hex has a different API**, despite having the same number:
 
-| | branch `master` | Hex 1.5.0 |
+| | `master` branch | Hex 1.5.0 |
 |---|---|---|
-| Filtros | `compose(query, {chave, valor}, params)` | `filter_by(query, {chave, valor}, params)` |
-| Ordenação | `compose(query, {"sort_by", valor}, params)` | `sort_by(query, valor, params)` |
-| Etapa final | `end_query(query, params)` | não existe |
-| Opções `:allow` e `:deny` | sim | não |
-| `all/0` e `one/0` sem parâmetros | sim | não |
+| Filters | `compose(query, {key, value}, params)` | `filter_by(query, {key, value}, params)` |
+| Sorting | `compose(query, {"sort_by", value}, params)` | `sort_by(query, value, params)` |
+| Final step | `end_query(query, params)` | does not exist |
+| `:allow` and `:deny` options | yes | no |
+| `all/0` and `one/0` without parameters | yes | no |
 
-## Instalação
+## Installation
 
 ```elixir
 # mix.exs
@@ -22,25 +24,25 @@ Este README descreve o código do branch `master`. A versão **1.5.0 publicada n
 def deps do
   [
     {:skeleton_query, github: "skeleton-elixir/skeleton_query"},
-    # Necessário para usar PostgreSQL: a biblioteca só o inclui nos próprios testes
+    # Required to use PostgreSQL: the library only includes it for its own tests
     {:postgrex, ">= 0.0.0"}
   ]
 end
 ```
 
-O `mix.exs` declara `elixir: "~> 1.8"` e `ecto_sql: "~> 3.0"`.
+`mix.exs` declares `elixir: "~> 1.8"` and `ecto_sql: "~> 3.0"`.
 
-## Configuração
+## Configuration
 
 ```elixir
 # config/config.exs
 
 config :skeleton_query,
-  repo: App.Repo,       # Repo padrão
-  sort_param: "sort_by" # opcional; "sort_by" é o padrão
+  repo: App.Repo,       # default Repo
+  sort_param: "sort_by" # optional; "sort_by" is the default
 ```
 
-Opcionalmente, crie um módulo para concentrar o que todas as queries usam:
+Optionally, create a module to hold what all your queries use:
 
 ```elixir
 # lib/app/query.ex
@@ -57,22 +59,22 @@ defmodule App.Query do
 end
 ```
 
-## Criando um módulo de query
+## Creating a query module
 
 ```elixir
 # lib/app/accounts/user_query.ex
 
 defmodule App.Accounts.UserQuery do
-  use App.Query # use App.Query, repo: App.ReadRepo para trocar o Repo
+  use App.Query # use App.Query, repo: App.ReadRepo to change the Repo
 
   alias App.Accounts.User
 
-  # Query base (obrigatória)
+  # Base query (required)
   def start_query(_params) do
     from(u in User)
   end
 
-  # Filtros: uma cláusula por parâmetro
+  # Filters: one clause per parameter
   def compose(query, {"id", id}, _params) do
     where(query, id: ^id)
   end
@@ -85,7 +87,7 @@ defmodule App.Accounts.UserQuery do
     where(query, name: ^name)
   end
 
-  # Ordenação: uma cláusula por valor aceito em sort_by
+  # Sorting: one clause per value accepted in sort_by
   def compose(query, {"sort_by", "name"}, _params) do
     order_by(query, asc: :name)
   end
@@ -94,16 +96,16 @@ defmodule App.Accounts.UserQuery do
     order_by(query, desc: :name)
   end
 
-  # Aplicada por último (opcional)
+  # Applied last (optional)
   def end_query(query, _params) do
     order_by(query, desc: :inserted_at)
   end
 end
 ```
 
-Parâmetros sem cláusula correspondente são ignorados. Como o `order_by` do Ecto é cumulativo, a ordenação de `end_query/2` funciona como desempate.
+Parameters without a matching clause are ignored. Since Ecto's `order_by` is cumulative, the ordering in `end_query/2` acts as a tiebreaker.
 
-## Consultando
+## Querying
 
 ```elixir
 alias App.Accounts.UserQuery
@@ -112,53 +114,53 @@ UserQuery.all()
 UserQuery.all(%{admin: true, sort_by: ["name"]})
 UserQuery.one(%{id: user.id}, allow: [:id])
 UserQuery.aggregate(%{admin: true}, :count, :id)
-UserQuery.build_query(%{name: "Maria"}) # devolve a query, sem executar
+UserQuery.build_query(%{name: "Maria"}) # returns the query without running it
 ```
 
-As chaves podem ser átomos ou strings; dentro de `compose/3` elas sempre chegam como string.
+Keys can be atoms or strings; inside `compose/3` they always arrive as strings.
 
-### Opções
+### Options
 
-| Opção | Efeito |
+| Option | Effect |
 |---|---|
-| `allow: [:id, :name]` | Só os parâmetros listados são aplicados |
-| `allow: [:id, sort_by: [:name]]` | Além disso, só os valores de ordenação listados são aplicados |
-| `deny: [:admin]` | Os parâmetros listados são descartados |
-| `start_query: query` | Substitui o retorno de `start_query/1` |
-| `prefix: "tenant_a"` | Prefix repassado ao Repo (padrão: `"public"`) |
+| `allow: [:id, :name]` | Only the listed parameters are applied |
+| `allow: [:id, sort_by: [:name]]` | In addition, only the listed sort values are applied |
+| `deny: [:admin]` | The listed parameters are discarded |
+| `start_query: query` | Replaces the return value of `start_query/1` |
+| `prefix: "tenant_a"` | Prefix passed on to the Repo (default: `"public"`) |
 
-`build_query/2` não usa `:prefix`.
+`build_query/2` does not use `:prefix`.
 
-## Cuidados
+## Caveats
 
-* **Parâmetros vindos do usuário:** informe `allow`. Sem ele, todo parâmetro com cláusula de `compose/3` é aplicado.
-* **`deny` de valores de ordenação:** `deny: [sort_by: [:name_desc]]` hoje remove a ordenação inteira, não só `name_desc`.
-* **`sort_by` é uma lista:** `sort_by: "name"` levanta `Protocol.UndefinedError`.
-* **Cláusula genérica de ordenação:** `compose/3` também recebe `{"sort_by", lista}` com a lista inteira. Uma cláusula como `compose(query, {"sort_by", campo}, _)` precisa tratar esse caso (por exemplo, com `when is_binary(campo)`).
-* **Valores `nil`:** chegam a `compose/3`; `where(query, name: ^nil)` levanta erro.
-* **Repo padrão:** é lido na compilação. Ao alterar a configuração, rode `mix compile --force`.
+* **User-supplied parameters:** set `allow`. Without it, every parameter with a `compose/3` clause is applied.
+* **`deny` of sort values:** `deny: [sort_by: [:name_desc]]` currently removes the whole sorting, not just `name_desc`.
+* **`sort_by` is a list:** `sort_by: "name"` raises `Protocol.UndefinedError`.
+* **Generic sort clause:** `compose/3` also receives `{"sort_by", list}` with the whole list. A clause such as `compose(query, {"sort_by", field}, _)` has to handle that case (for example, with `when is_binary(field)`).
+* **`nil` values:** they reach `compose/3`; `where(query, name: ^nil)` raises an error.
+* **Default repo:** it is read at compile time. After changing the configuration, run `mix compile --force`.
 
-## Skill para o Claude
+## Claude Skill
 
-A biblioteca inclui uma Claude Skill com instalação, configuração, API, exemplos, testes e solução de problemas. Depois de `mix deps.get`, na raiz da sua aplicação, crie um link simbólico (acompanha as atualizações da dependência):
+The library ships a Claude Skill covering installation, configuration, API, examples, testing and troubleshooting. After `mix deps.get`, at the root of your application, create a symbolic link (follows dependency updates):
 
 ```sh
 mkdir -p .claude/skills
 ln -s ../../deps/skeleton_query/skills/skeleton-query-lib .claude/skills/skeleton-query-lib
 ```
 
-Ou copie os arquivos (repita a cópia após atualizar a dependência):
+Or copy the files (copy again after updating the dependency):
 
 ```sh
 mkdir -p .claude/skills
 cp -R deps/skeleton_query/skills/skeleton-query-lib .claude/skills/
 ```
 
-A skill descreve o branch `master`; a versão 1.5.0 do Hex não a inclui.
+The skill describes the `master` branch; Hex version 1.5.0 does not include it.
 
-## Desenvolvimento
+## Development
 
-Os testes precisam de um PostgreSQL. Ajuste a conexão pelas variáveis `POSTGRES_HOST`, `POSTGRES_USERNAME` e `POSTGRES_PASSWORD`.
+The tests need a PostgreSQL server. Adjust the connection with the `POSTGRES_HOST`, `POSTGRES_USERNAME` and `POSTGRES_PASSWORD` variables.
 
 ```sh
 mix deps.get
@@ -166,6 +168,6 @@ mix test
 mix docs
 ```
 
-## Licença
+## License
 
-MIT. Veja o arquivo `LICENSE`.
+MIT. See the `LICENSE` file.

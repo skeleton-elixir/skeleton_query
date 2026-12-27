@@ -41,7 +41,13 @@ defmodule SkeletonQuery.MixProject do
   defp docs do
     [
       main: "readme",
-      extras: ["README.md", "CHANGELOG.md", "LICENSE"],
+      extras: [
+        "README.md",
+        {"README.pt-BR.md", title: "Skeleton Query (pt-BR)"},
+        "CHANGELOG.md",
+        {"CHANGELOG.pt-BR.md", title: "Changelog (pt-BR)"},
+        "LICENSE"
+      ],
       source_ref: "master"
     ]
   end
@@ -65,7 +71,7 @@ defmodule SkeletonQuery.MixProject do
   end
 
   defp description() do
-    "O Skeleton Query ajuda a criar composes para queries feitas usando o Ecto.Repo."
+    "Skeleton Query helps you build composable queries on top of Ecto.Repo."
   end
 
   defp elixirc_paths(:test), do: ["lib", "test/app"]
@@ -75,7 +81,8 @@ defmodule SkeletonQuery.MixProject do
     [
       maintainers: @maintainers,
       licenses: ["MIT"],
-      files: ~w(lib skills CHANGELOG.md LICENSE mix.exs README.md),
+      files:
+        ~w(lib skills CHANGELOG.md CHANGELOG.pt-BR.md LICENSE mix.exs README.md README.pt-BR.md),
       links: %{
         "GitHub" => @source_url,
         "Changelog" => "#{@source_url}/blob/master/CHANGELOG.md"

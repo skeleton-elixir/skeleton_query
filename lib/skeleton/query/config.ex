@@ -1,35 +1,35 @@
 defmodule Skeleton.Query.Config do
   @moduledoc """
-  Leitura da configuração da aplicação `:skeleton_query`.
+  Reads the configuration of the `:skeleton_query` application.
 
       config :skeleton_query,
         repo: App.Repo,
         sort_param: "sort_by"
 
-  ## Chaves
+  ## Keys
 
-    * `:repo` - `Ecto.Repo` padrão dos módulos de query. É lido na compilação de cada
-      módulo, portanto recompile (`mix compile --force`) depois de alterá-lo.
-    * `:sort_param` - nome do parâmetro de ordenação. Aceita átomo ou string.
-      Padrão: `"sort_by"`. É lido em tempo de execução.
+    * `:repo` - default `Ecto.Repo` of query modules. It is read when each module is
+      compiled, so recompile (`mix compile --force`) after changing it.
+    * `:sort_param` - name of the sort parameter. Accepts an atom or a string.
+      Default: `"sort_by"`. It is read at runtime.
   """
 
   @doc """
-  Devolve o Repo padrão configurado, ou `nil`.
+  Returns the configured default Repo, or `nil`.
   """
   @spec repo() :: module() | nil
   def repo, do: config(:repo)
 
   @doc """
-  Devolve o nome do parâmetro de ordenação, sempre como string.
+  Returns the name of the sort parameter, always as a string.
 
-  Sem configuração, o retorno é `"sort_by"`.
+  Without configuration, returns `"sort_by"`.
   """
   @spec sort_param() :: String.t()
   def sort_param, do: to_string(config(:sort_param, "sort_by"))
 
   @doc """
-  Lê a chave `key` da aplicação `:skeleton_query`, devolvendo `default` se não existir.
+  Reads `key` from the `:skeleton_query` application, returning `default` if it does not exist.
 
       Skeleton.Query.Config.config(:repo)
       Skeleton.Query.Config.config(:sort_param, "sort_by")

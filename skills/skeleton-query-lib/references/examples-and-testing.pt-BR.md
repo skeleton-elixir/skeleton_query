@@ -1,3 +1,5 @@
+[English](examples-and-testing.md) | [Português (Brasil)](examples-and-testing.pt-BR.md)
+
 # Exemplo completo e testes
 
 Domínio: usuários e posts de uma organização. Pressupõe `App.Repo`, a configuração e o

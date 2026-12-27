@@ -1,13 +1,15 @@
-Não lançado
+[English](CHANGELOG.md) | [Português (Brasil)](CHANGELOG.pt-BR.md)
+
+Unreleased
 ------
 #### Changes
-* Documentação em português com `@moduledoc`, `@doc` e `@spec`; README reescrito.
-* `mix docs` configurado.
-* Claude Skill em `skills/skeleton-query-lib`, incluída no pacote.
-* Ambiente de desenvolvimento atualizado (Elixir 1.20, OTP 29, PostgreSQL 18 e dependências). Sem mudanças de comportamento ou de API.
+* Documentation in English, with Brazilian Portuguese versions; added `@moduledoc`, `@doc` and `@spec`; README rewritten.
+* `mix docs` configured.
+* Claude Skill in `skills/skeleton-query-lib`, included in the package.
+* Development environment updated (Elixir 1.20, OTP 29, PostgreSQL 18 and dependencies). No behaviour or API changes.
 
-#### Atenção
-* A API do branch `master` (`compose/3`, `end_query/2`, opções `:allow` e `:deny`) é diferente da API da versão 1.5.0 publicada no Hex (`filter_by/3`, `sort_by/3`), apesar de o número de versão ser o mesmo.
+#### Warning
+* The API on the `master` branch (`compose/3`, `end_query/2`, the `:allow` and `:deny` options) differs from the API of version 1.5.0 published on Hex (`filter_by/3`, `sort_by/3`), even though the version number is the same.
 
 1.5.0
 ------

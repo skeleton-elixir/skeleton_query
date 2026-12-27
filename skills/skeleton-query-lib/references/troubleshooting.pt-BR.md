@@ -1,3 +1,5 @@
+[English](troubleshooting.md) | [Português (Brasil)](troubleshooting.pt-BR.md)
+
 # Erros comuns e limitações
 
 ## Diagnóstico: veja a query montada
@@ -13,7 +15,7 @@ params |> App.Accounts.UserQuery.build_query(allow: [:search]) |> IO.inspect()
 | Compilação falha com `Repo required` | Sem `:repo` no `use` e na configuração | Configure `config :skeleton_query, repo: App.Repo` |
 | Mudou o `:repo` e nada mudou | Lido na compilação | `mix compile --force` |
 | Filtro não é aplicado | Cláusula com átomo, nome diferente, ou parâmetro fora do `allow` | Use chave string e confira o `allow` |
-| Ordenação não é aplicada | Itens átomo, `:sort_by` fora do `allow`, `deny` de um valor ou outro `sort_param` | Veja [api.md](api.md) |
+| Ordenação não é aplicada | Itens átomo, `:sort_by` fora do `allow`, `deny` de um valor ou outro `sort_param` | Veja [api.pt-BR.md](api.pt-BR.md) |
 | `Protocol.UndefinedError` (Enumerable) | `sort_by` é string ou `nil` | Envie uma lista ou remova o parâmetro antes |
 | `ArgumentError`: comparison with nil is forbidden | `nil` em `where` | Cláusula específica com `is_nil/1` |
 | `Ecto.MultipleResultsError` | `one/2` encontrou mais de um registro | Filtre por chave única ou use `all/2` |
