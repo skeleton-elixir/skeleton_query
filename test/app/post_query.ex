@@ -25,7 +25,7 @@ defmodule Skeleton.App.PostQuery do
     if has_named_binding?(query, :u) do
       query
     else
-      join(query, :inner, [p], u in assoc(p, :user), [as: :u])
+      join(query, :inner, [p], u in assoc(p, :user), as: :u)
     end
   end
 end

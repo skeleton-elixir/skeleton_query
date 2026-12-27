@@ -14,11 +14,11 @@ services:
       - .:/app:cached
 
   postgres:
-    image: postgres:13.0
+    image: postgres:18
     environment:
       POSTGRES_PASSWORD: 123456
     volumes:
-      - postgres_volume:/var/lib/postgresql/data
+      - postgres18_volume:/var/lib/postgresql
 
 volumes:
-  postgres_volume:
+  postgres18_volume:
