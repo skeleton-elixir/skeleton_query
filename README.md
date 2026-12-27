@@ -138,6 +138,24 @@ As chaves podem ser átomos ou strings; dentro de `compose/3` elas sempre chegam
 * **Valores `nil`:** chegam a `compose/3`; `where(query, name: ^nil)` levanta erro.
 * **Repo padrão:** é lido na compilação. Ao alterar a configuração, rode `mix compile --force`.
 
+## Skill para o Claude
+
+A biblioteca inclui uma Claude Skill com instalação, configuração, API, exemplos, testes e solução de problemas. Depois de `mix deps.get`, na raiz da sua aplicação, crie um link simbólico (acompanha as atualizações da dependência):
+
+```sh
+mkdir -p .claude/skills
+ln -s ../../deps/skeleton_query/skills/skeleton-query-lib .claude/skills/skeleton-query-lib
+```
+
+Ou copie os arquivos (repita a cópia após atualizar a dependência):
+
+```sh
+mkdir -p .claude/skills
+cp -R deps/skeleton_query/skills/skeleton-query-lib .claude/skills/
+```
+
+A skill descreve o branch `master`; a versão 1.5.0 do Hex não a inclui.
+
 ## Desenvolvimento
 
 Os testes precisam de um PostgreSQL. Ajuste a conexão pelas variáveis `POSTGRES_HOST`, `POSTGRES_USERNAME` e `POSTGRES_PASSWORD`.

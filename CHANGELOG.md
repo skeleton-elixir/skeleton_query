@@ -3,6 +3,7 @@ Não lançado
 #### Changes
 * Documentação em português com `@moduledoc`, `@doc` e `@spec`; README reescrito.
 * `mix docs` configurado.
+* Claude Skill em `skills/skeleton-query-lib`, incluída no pacote.
 * Ambiente de desenvolvimento atualizado (Elixir 1.20, OTP 29, PostgreSQL 18 e dependências). Sem mudanças de comportamento ou de API.
 
 #### Atenção
